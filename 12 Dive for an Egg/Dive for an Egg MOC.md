@@ -11,7 +11,7 @@ Map of `12 Dive for an Egg/`, the design notes for Sachin's original game about 
 
 | Note | What's inside |
 |---|---|
-| [[Dive for an Egg Game Design]] | Pitch, loops, 7 depth stages, fish holes, rarity ladder, weapons and gear ladders, base, eggs, monetization, MVP order, open decisions |
+| [[Dive for an Egg Game Design]] | Pitch, loops, 7 depth stages, fish holes, rarity ladder, weapons and gear ladders, carry-and-sell loop, eggs, monetization, MVP order, open decisions |
 | [[Dive for an Egg Asset Pipeline]] | Blender script that generates low-poly fish meshes with a bone spine, swim animation in code, batch rules |
 
 ## References

@@ -7,28 +7,31 @@ status: untested
 
 # Dive for an Egg Game Design
 
-*Dive for an Egg* is Sachin's original Roblox game: players dive down one enormous water chute, spear fish that burst out of holes in the walls, and bring them back to the surface to show off and earn cash. Each stage is deeper, darker and richer than the last, so the flashlight, oxygen tank and weapon you own decide how far you can go. The art is the chunky, flat-shaded low-poly look of the "steal / for a …" simulators ([[Steal a Brainrot]], [[Steal An Egg]]). The loop borrows depth progression and rarity telegraphing from [[Fisch]] and the collect-earn-upgrade spine from [[Steal and Collect Tycoon Formula]]. Nothing here has been built or playtested yet; every number is a starting point to tune.
+*Dive for an Egg* is Sachin's original Roblox game: players dive down one enormous water chute, spear fish that burst out of holes in the walls, and carry them back up to the surface to sell for cash. Each stage is deeper, darker and richer than the last, so the flashlight, oxygen tank and weapon you own decide how far you can go. The art is the chunky, flat-shaded low-poly look of the "steal / for a …" simulators ([[Steal a Brainrot]], [[Steal An Egg]]). The loop borrows depth progression and rarity telegraphing from [[Fisch]] and the rarity table and upgrade ladder from [[Steal and Collect Tycoon Formula]]. Nothing here has been built or playtested yet; every number is a starting point to tune.
 
 ## Pitch in one line
 
 "Dive deeper, see less, catch crazier fish." A 10-second clip shows a diver's flashlight sweeping a black wall, a hole glows gold, and a Legendary fish bolts out: that is the thumbnail and the TikTok.
 
-## Readings I chose (change any of them)
+## Design decisions
 
-- **Where fish go:** speared fish are carried up and placed in your **aquarium plot** at the surface, where they earn cash per second (the Steal a Brainrot income spine). You can also sell them.
+- **Where fish go (decided by Sachin, 2026-12-19):** no aquarium and no passive income. You **carry** your catch: you start able to hold **one fish**, and carry-capacity upgrades let you hold more. Swim it up to the surface and **sell it at the dock** for cash. A full hand means you must surface before you can catch again, which is the core risk-vs-greed choice.
+
+Readings I chose (change any of them):
+
 - **The "Egg":** every stage has rare **nest holes** that drop an egg instead of a fish. Eggs hatch into **diving pets** with perks (light radius, oxygen, luck). At the very bottom sits the **Abyss Egg**, the game's namesake trophy.
-- **Stealing:** left out of the first version. Stealing fish from other players' aquariums is listed under open decisions as a phase 2 hook.
+- **Stealing:** left out of the first version. Snatching a carried fish from another diver is listed under open decisions as a phase 2 hook.
 - "Snipe for an Egg" and "Chop a Tree for an Egg" were named as style references; the vault has no profiles for them yet, so style rules below come from the notes on [[Steal An Egg]], [[Steal a Brainrot]] and [[Voxel and Brainrot Model Style]] (unverified match).
 
 ## Core loops
 
 | Loop | Length | What happens |
 |---|---|---|
-| Minute | 30–90 s | Dive → scan walls with light → a hole rattles → fish bursts out → aim and fire → short reel tug → stash fish in your catch bag → watch oxygen |
-| Session | 10–20 min | Surface before oxygen runs out → place fish in aquarium → collect income → buy spear, tank, light or fins → push one stage deeper |
+| Minute | 30–90 s | Dive → scan walls with light → a hole rattles → fish bursts out → aim and fire → short reel tug → hold the fish (full hands = time to surface) → watch oxygen |
+| Session | 10–20 min | Surface before oxygen runs out → sell fish at the dock → buy spear, tank, light or fins → push one stage deeper |
 | Long term | days–weeks | Fill the Fishdex per stage, hatch every pet, rebirth for a permanent cash multiplier, reach the Abyss Egg, chase mutations and Secret fish |
 
-Fail state: running out of oxygen floats you to the surface and **drops half your catch bag** (never the whole bag, never aquarium fish). Risk vs. greed is the core tension.
+Fail state: running out of oxygen floats you to the surface and **drops every fish you were carrying**. Risk vs. greed is the core tension: dive deeper for a better fish, or surface now with what you hold.
 
 ## The chute: stages
 
@@ -58,7 +61,7 @@ Visibility per stage comes from swapping `Atmosphere` Density/Haze/Color and a `
 
 Seven tiers plus mutations. Drop rates are per spawn at that rarity's home stage; deeper stages shift the table up. Colours follow the usual simulator rarity reading ([[Reward and Rarity VFX]]).
 
-| Tier | Colour | Base rate | Income vs Common | Where first found | Reveal |
+| Tier | Colour | Base rate | Sell value vs Common | Where first found | Reveal |
 |---|---|---|---|---|---|
 | Common | Grey | 60% | 1× | Stage 1 | Small splash |
 | Uncommon | Green | 25% | 4× | Stage 1 | Splash + sparkle |
@@ -98,14 +101,14 @@ Weapon skins are cosmetic only, so a paid skin never changes stats.
 | Pressure suit | Tier 0 → 6 | Stage you can stay in without fast drain |
 | Light | None → Glowstick (8-stud glow) → Flashlight (cone 40) → Headlamp (hands free, 50) → Floodlight (wide, 70) → Sonar Pulse (pings fish holes through darkness every 10 s) | Visibility |
 | Fins | 1.0× → 1.3× → 1.6× → 2.0× | Swim speed, mostly for surfacing fast |
-| Catch bag | 3 → 5 → 8 → 12 → 20 fish | Haul per dive |
+| Carry capacity | 1 → 2 → 3 → 5 → 8 → 12 fish | Fish you can hold per dive. Starts at one. Carried fish show on your back, so others see what you caught |
 
-## Surface base
+## Surface dock
 
-- **Aquarium plot** per player: slots for fish, each paying cash per second; Legendary+ fish glow and are visible from the walkway (social proof).
+- **Sell dock:** step on the dock pad to sell everything you carry; price = base × rarity × mutation × size. Legendary+ sales play a dock-wide fanfare (social proof).
+- **Fishdex wall:** the first catch of each species is recorded and its silhouette lights up.
 - **Shops** on the dock: Weapons, Gear, Pets/Eggs, Sell Fish.
-- **Rebirth:** reset cash and gear tiers, keep pets and Fishdex, gain permanent ×1.5 cash. Requires owning one Legendary.
-- **Offline income** capped at 4 hours; welcome-back popup with a 2× option ([[Retention and Progression Systems]]).
+- **Rebirth:** reset cash and gear tiers, keep pets and Fishdex, gain permanent ×1.5 cash. Requires having sold one Legendary.
 
 ## Eggs and pets
 
@@ -121,7 +124,7 @@ Weapon skins are cosmetic only, so a paid skin never changes stats.
 
 ## Monetization (first pass)
 
-Passes: 2× cash, +50% oxygen, auto-sell commons, VIP dock, bigger catch bag. Products: instant oxygen refill (only on the surface, so it never saves a dive mid-water), luck potions, egg hatch speed. Keep the deepest stages reachable for free players; see [[Monetization Patterns]].
+Passes: 2× cash, +50% oxygen, auto-sell commons, VIP dock, +1 carry capacity. Products: instant oxygen refill (only on the surface, so it never saves a dive mid-water), luck potions, egg hatch speed. Keep the deepest stages reachable for free players; see [[Monetization Patterns]].
 
 ## Art, audio and effects direction
 
@@ -135,20 +138,20 @@ Passes: 2× cash, +50% oxygen, auto-sell commons, VIP dock, bigger catch bag. Pr
 - Server owns spawns, fish HP, hit checks (raycast validated against weapon range and reload) and catch results. Client sends "fire at direction", never "I caught X" ([[Networking and Remotes]]).
 - Fish are server models with network ownership kept on the server; the swim wiggle is animated on each client so it costs no replication ([[Dive for an Egg Asset Pipeline]]).
 - `StreamingEnabled` with the chute split by stage so deep geometry is not streamed to surface players ([[Performance Budgets and Optimization]]).
-- Save cash, gear tiers, aquarium, pets, Fishdex and rebirths with session locking ([[Data Saving and Player Profiles]]).
+- Save cash, gear tiers, carry capacity, pets, Fishdex and rebirths with session locking ([[Data Saving and Player Profiles]]).
 
 ## MVP build order
 
 1. Chute stages 1–3, swimming, oxygen and surfacing.
 2. Fish holes, 3 rarities, Wooden Spear and Speargun with reel tug.
-3. Aquarium income, Sell shop, gear shop, data saving.
+3. Carry limit (start at 1), sell dock, gear shop, data saving.
 4. Stages 4–5, flashlight, Legendary + Mythic, server announcements.
 5. Eggs and pets, rebirth, passes.
 6. Stages 6–7, Abyss Egg event, Secret fish, mutations.
 
 ## Open decisions
 
-- Stealing fish from aquariums (phase 2 hook) or keep it peaceful?
+- Snatching carried fish from other divers (phase 2 hook) or keep it peaceful?
 - Can players hurt each other's catches underwater (steal a speared fish mid-reel) or not?
 - R15 avatars swimming in Terrain water, or custom swim in a part volume ([[Swim and Other Movement]])?
 
