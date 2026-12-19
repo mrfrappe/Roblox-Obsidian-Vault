@@ -35,6 +35,7 @@ After changing notes, run `python _tools/build_plugins.py` so the Claude Code pl
 | `08 Coding/` | Architecture, data, networking, genre systems, libraries |
 | `10 Reference Workflows/` | Agent briefs, asset intake, implementation evidence and release planning |
 | `11 LihFolk V2/` | Credited third-party technical library |
+| `12 Dive for an Egg/` | Design notes for the owner's game Dive for an Egg |
 | `_Data/` | Raw machine-readable snapshots (JSON) |
 | `_Templates/` | Note templates |
 
@@ -89,5 +90,7 @@ Audio (`06 SFX and Audio/`): Audio MOC · LihFolk SFX Guide · SFX of Top Games 
 VFX (`07 VFX/`): VFX MOC · VFXmith Reference Library · VFXmith Source and Security Review · VFX of Top Games · VFX Fundamentals · Combat and Ability VFX · Reward and Rarity VFX · Environmental and Weather VFX · VFX Packs and Marketplaces · VFX Textures and Flipbooks · VFX Implementation in Luau · VFX References
 
 Coding (`08 Coding/`): Coding MOC · Project Architecture and Frameworks · Data Saving and Player Profiles · Networking and Remotes · Security and Anti-Exploit · Code Performance and Optimization · Combat Systems · Pet Egg and Gacha Systems · Steal and Base Systems · Fishing Systems · Tower Defense Systems · Round-Based and Horror Systems · Trading Systems · Open Source Libraries · Coding References
+
+Project (`12 Dive for an Egg/`): Dive for an Egg MOC · Dive for an Egg Game Design · Dive for an Egg Asset Pipeline
 
 Vendored (`11 LihFolk V2/`): third-party CC BY 4.0 notes kept unchanged. Do not edit them or apply this vault's writing rules to them; never read its `INDEX.md` in full.
