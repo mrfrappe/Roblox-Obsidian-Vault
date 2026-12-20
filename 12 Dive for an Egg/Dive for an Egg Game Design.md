@@ -1,165 +1,185 @@
 ---
 title: Dive for an Egg Game Design
-date: 2026-12-19
+date: 2026-12-20
 tags: [project, dive-for-an-egg, game-design, diving, collection]
 status: untested
 ---
 
 # Dive for an Egg Game Design
 
-*Dive for an Egg* is Sachin's original Roblox game: players dive down one enormous water chute, spear fish that burst out of holes in the walls, and carry them back up to the surface to sell for cash. Each stage is deeper, darker and richer than the last, so the flashlight, oxygen tank and weapon you own decide how far you can go. The art is the chunky, flat-shaded low-poly look of the "steal / for a …" simulators ([[Steal a Brainrot]], [[Steal An Egg]]). The loop borrows depth progression and rarity telegraphing from [[Fisch]] and the rarity table and upgrade ladder from [[Steal and Collect Tycoon Formula]]. Nothing here has been built or playtested yet; every number is a starting point to tune.
+*Dive for an Egg* is Sachin's original Roblox game: players dive down one enormous water chute, **tag** fish that burst out of holes in the walls, and each tagged fish turns into an **egg** that rolls a rarity, from Common to Universal. You carry the egg up, take it home and hatch the fish into **your own pool**. Oxygen is the wall: you start with about 15 seconds of breath, and rebreathers and tanks let you go deeper, where it is darker and the fish are rarer. The art is the chunky, flat-shaded low-poly look of the "steal / for a …" simulators ([[Steal a Brainrot]], [[Steal An Egg]]). The loop borrows depth progression and rarity telegraphing from [[Fisch]] and the roll-reveal from [[Sols RNG]]. Nothing here is final; every number is a starting point to tune.
 
 ## Pitch in one line
 
-"Dive deeper, see less, catch crazier fish." A 10-second clip shows a diver's flashlight sweeping a black wall, a hole glows gold, and a Legendary fish bolts out: that is the thumbnail and the TikTok.
+"Hold your breath, tag a fish, watch the egg roll." A 10-second clip shows a diver's flashlight sweeping a black wall, a fish bolts out, the spear hits, and an egg swells bigger and bigger until it lands on **1 in 24,000 · Universal**.
 
-## Design decisions
+## Decisions so far
 
-- **Where fish go (decided by Sachin, 2026-12-19):** no aquarium and no passive income. You **carry** your catch: you start able to hold **one fish**, and carry-capacity upgrades let you hold more. Swim it up to the surface and **sell it at the dock** for cash. A full hand means you must surface before you can catch again, which is the core risk-vs-greed choice.
-
-Readings I chose (change any of them):
-
-- **The "Egg":** every stage has rare **nest holes** that drop an egg instead of a fish. Eggs hatch into **diving pets** with perks (light radius, oxygen, luck). At the very bottom sits the **Abyss Egg**, the game's namesake trophy.
-- **Stealing:** left out of the first version. Snatching a carried fish from another diver is listed under open decisions as a phase 2 hook.
-- "Snipe for an Egg" and "Chop a Tree for an Egg" were named as style references; the vault has no profiles for them yet, so style rules below come from the notes on [[Steal An Egg]], [[Steal a Brainrot]] and [[Voxel and Brainrot Model Style]] (unverified match).
+| Topic | Decision | Source |
+|---|---|---|
+| Depth limiter | **Oxygen**. Start with ~15 s of breath, upgrade to a rebreather, then tanks | Sachin, 2026-12-20 |
+| Catching | Tag a fish with your spear or harpoon; it turns into an **egg** and plays a rarity roll | Sachin, 2026-12-20 |
+| Rarity | The **same species** comes in every tier, Common up to Universal; odds shown as "1 in N" | Sachin, 2026-12-20 |
+| Home base | Each player has a **personal pool** at their plot; fish you hatch swim in it. Replaces pens and aquariums | Sachin, 2026-12-20 |
+| Carrying | You carry a limited number of eggs, starting at **one**; upgrades add more | Sachin, 2026-12-19 |
+| Depth levels | Sachin will send the list; the stage table below is a placeholder | Pending |
+| Does the pool earn cash? | **Undecided** | Open |
+| Hatch at home or on the spot? | Leaning home pool; hatch-on-tag is the alternative | Open |
 
 ## Core loops
 
 | Loop | Length | What happens |
 |---|---|---|
-| Minute | 30–90 s | Dive → scan walls with light → a hole rattles → fish bursts out → aim and fire → short reel tug → hold the fish (full hands = time to surface) → watch oxygen |
-| Session | 10–20 min | Surface before oxygen runs out → sell fish at the dock → buy spear, tank, light or fins → push one stage deeper |
-| Long term | days–weeks | Fill the Fishdex per stage, hatch every pet, rebirth for a permanent cash multiplier, reach the Abyss Egg, chase mutations and Secret fish |
+| Minute | 15–90 s | Dive → scan walls → a hole rattles → fish bursts out → aim and tag → egg roll plays → hands full or oxygen low, so swim up |
+| Session | 10–20 min | Surface → carry egg to your plot → hatch it into your pool → buy a better spear, oxygen or light → push deeper |
+| Long term | days–weeks | Complete the Fishdex in every tier, chase Divine and Universal versions of favourite fish, fill and upgrade the pool |
 
-Fail state: running out of oxygen floats you to the surface and **drops every fish you were carrying**. Risk vs. greed is the core tension: dive deeper for a better fish, or surface now with what you hold.
+**Fail state:** run out of oxygen and you black out, float to the surface and **lose the eggs you were carrying**. Pool fish are never lost. Every dive is "one more fish, or surface now?".
 
-## The chute: stages
+## Oxygen
 
-One vertical shaft, about 60 studs wide, with side caverns. Each stage is gated by gear, not a hard wall: you *can* swim deeper, but without light you see nothing and without pressure rating your oxygen drains three times faster.
+Oxygen is the only hard gate. Depth is never walled off: you *can* swim down, but if you cannot get back up you lose your eggs. Show a bubble meter and a ghost marker for "point of no return" (the depth where remaining oxygen just covers the swim up at current speed).
 
-| # | Stage | Depth (studs) | Visibility | Light needed | Pressure suit | Top rarity found | New hazard |
-|---|---|---|---|---|---|---|---|
-| 1 | Sunny Shallows | 0–80 | Clear, sun rays | None | None | Rare | None (tutorial) |
-| 2 | Kelp Drop | 80–220 | Green haze | None | Tier 1 | Epic | Kelp tangles slow you |
-| 3 | Coral Shelf | 220–400 | Blue fade | Glowstick helps | Tier 2 | Epic | Spiky urchins (knockback) |
-| 4 | Twilight Wall | 400–650 | Dim, 40-stud sight | Flashlight required | Tier 3 | Legendary | Current vents push you sideways |
-| 5 | Midnight Trench | 650–1000 | Black, 15-stud sight | Headlamp+ | Tier 4 | Mythic | Eels hide in holes and bite |
-| 6 | The Abyss | 1000–1500 | Black, only your light and bioluminescence | Floodlight | Tier 5 | Secret | Big shadow creature drifts past (scare, no damage) |
-| 7 | The Nest | 1500+ | Glowing egg chamber | Any | Tier 6 | Abyss Egg | Timed: the egg opens once per server hour |
+| # | Oxygen gear | Air | Unlock idea |
+|---|---|---|---|
+| 0 | Own breath | 15 s | Start |
+| 1 | Rebreather | 30 s | First shop buy |
+| 2 | Small tank | 60 s | Early game |
+| 3 | Twin tanks | 100 s | Mid game |
+| 4 | Deep tank | 160 s | Twilight depths |
+| 5 | Abyss rig | 240 s | Late game |
+| 6 | Nautilus pack | 360 s | Endgame |
 
-Visibility per stage comes from swapping `Atmosphere` Density/Haze/Color and a `ColorCorrectionEffect` on the client as the player's depth crosses a threshold, tweened over 1.5 s. Deep stages need **Future** lighting so the player's `SpotLight` flashlight casts real shadows on the walls ([[Lighting and Atmosphere]]). Give players a brightness slider: [[Fisch]] added one because its dark zones were hard to read.
+- Base swim speed ~16 studs/s, so 15 s of breath is roughly 120 studs down and back. Fins raise speed (1.0× → 1.3× → 1.6× → 2.0×) and so stretch every tank.
+- Bubble breaths speed up below 25% air; the screen edges darken below 10%.
+- Air bubbles drifting from vents in some caverns refill a few seconds, which gives route choices.
+
+## The chute: stages (placeholder until Sachin sends the levels)
+
+One vertical shaft, about 60 studs wide, with side caverns. Deeper stages are darker and roll better eggs.
+
+| # | Stage | Depth (studs) | Visibility | Light needed | Air needed (approx) | Luck bonus |
+|---|---|---|---|---|---|---|
+| 1 | Sunny Shallows | 0–80 | Clear, sun rays | None | Breath | 1× |
+| 2 | Kelp Drop | 80–220 | Green haze | None | Rebreather | 1.5× |
+| 3 | Coral Shelf | 220–400 | Blue fade | Glowstick helps | Small tank | 2× |
+| 4 | Twilight Wall | 400–650 | Dim, 40-stud sight | Flashlight | Twin tanks | 3× |
+| 5 | Midnight Trench | 650–1000 | Black, 15-stud sight | Headlamp | Deep tank | 5× |
+| 6 | The Abyss | 1000–1500 | Black, bioluminescence only | Floodlight | Abyss rig | 8× |
+| 7 | The Floor | 1500+ | Glowing chamber | Any | Nautilus pack | 12× |
+
+Visibility per stage comes from swapping `Atmosphere` Density/Haze/Color and a `ColorCorrectionEffect` on the client as depth crosses a threshold, tweened over 1.5 s. Deep stages need **Future** lighting so the player's `SpotLight` flashlight casts shadows ([[Lighting and Atmosphere]]). Add a brightness slider, as [[Fisch]] did for its dark zones. Light gear: None → Glowstick (8-stud glow) → Flashlight (cone 40) → Headlamp (hands free, 50) → Floodlight (70) → Sonar Pulse (pings holes every 10 s).
 
 ## Fish holes
 
-- Every wall has **hole spawners** placed by tag (`CollectionService` tag `FishHole`). Holes belong to a stage and carry a rarity-weighted table.
-- A hole telegraphs before a fish appears: bubbles at 2 s, rattle at 1 s, rim glow in the fish's **rarity colour** at 0.5 s. Rare+ holes also play a rising chime, so you hear rarity before you see it (a [[Fisch]] lesson).
-- Fish dart out on a short spline, swim a lap, then try to return to a hole. Higher rarities are faster, have more HP and dodge once.
-- **Nest holes** (about 1 in 40 holes per stage) drop an egg on a timer instead of fish.
-- Spawning, HP and catch results live on the server; the client only plays the swim. See [[Security and Anti-Exploit]].
+- Wall **hole spawners** placed by tag (`CollectionService` tag `FishHole`). Each hole belongs to a stage and a short list of species.
+- A hole telegraphs before a fish appears: bubbles at 2 s, rattle at 1 s, fish pops out at 0 s.
+- Fish dart out on a short spline, swim a lap, then try to return. Deeper species are faster and dodge once.
+- Spawning and tag hits live on the server; the client only plays the swim ([[Security and Anti-Exploit]]).
+
+## Tag → egg roll
+
+1. Spear hits the fish. It freezes, glows and **curls into an egg** (0.4 s).
+2. The egg **rolls**: tier names flash on a ring around it, starting at Common, and with each step up the egg swells bigger, shakes harder and changes colour. Low results stop after 1–2 steps; a Universal climbs through every tier for about 4 s.
+3. The roll lands with a banner: species name, tier, and odds such as **"1 in 200"**. Legendary and up play a server-wide announcement.
+4. The egg goes into your hands (carry slots). If your hands are full you cannot tag until you surface.
+
+The server decides the tier the moment the tag is confirmed and sends the result; the client only plays the build-up, so the roll cannot be faked ([[Networking and Remotes]]).
 
 ## Rarity ladder
 
-Seven tiers plus mutations. Drop rates are per spawn at that rarity's home stage; deeper stages shift the table up. Colours follow the usual simulator rarity reading ([[Reward and Rarity VFX]]).
+Every species can roll every tier, so you can own a Common Clownfin and a 1 in 24,000 Universal Clownfin. The odds below are the base chance per egg before stage luck; Sachin's example range of 1 in 100 to 1 in 24,000 sits at the top of the ladder.
 
-| Tier | Colour | Base rate | Sell value vs Common | Where first found | Reveal |
-|---|---|---|---|---|---|
-| Common | Grey | 60% | 1× | Stage 1 | Small splash |
-| Uncommon | Green | 25% | 4× | Stage 1 | Splash + sparkle |
-| Rare | Blue | 10% | 15× | Stage 1 | Chime, blue rim |
-| Epic | Purple | 4% | 75× | Stage 2 | Purple burst, catch pose |
-| Legendary | Gold | 0.9% | 500× | Stage 4 | Server announcement, gold beam |
-| Mythic | Red/pink | 0.1% | 5,000× | Stage 5 | Screen tint, slow-mo catch |
-| Secret | Rainbow / black | 0.01% | 50,000× | Stage 6 | Server-wide siren, name in chat |
+| Tier | Colour | Base odds | Look on the fish |
+|---|---|---|---|
+| Common | Grey | 1 in 2 | Base colours |
+| Uncommon | Green | 1 in 5 | Brighter palette |
+| Rare | Blue | 1 in 25 | Blue rim light |
+| Epic | Purple | 1 in 100 | Purple glow + sparkles |
+| Legendary | Gold | 1 in 400 | Gold skin, light beam |
+| Mythical | Red | 1 in 2,000 | Fire-red skin, embers |
+| Divine | White-gold | 1 in 8,000 | Halo, white glow, choir sting |
+| Universal | Cosmic/galaxy | 1 in 24,000 | Galaxy texture, orbiting stars |
 
-**Mutations** roll on top of any fish and are materials, not new meshes ([[Voxel and Brainrot Model Style]]): Gold (×3), Diamond (×8), Glowing (×5, deep stages only), Rainbow (×20), Ghost (×50, event only). **Size** rolls from Tiny to Colossal (×0.5–×4). Species × mutation × size gives thousands of variants from about 40 species, which is cheaper than modelling 400 fish.
-
-If luck can be bought with Robux, publish exact odds and follow [[Monetization Patterns]].
+Stage luck divides the odds (Stage 5's 5× makes Legendary about 1 in 80). Tier looks are materials and particles on the **same mesh**, never a new model ([[Voxel and Brainrot Model Style]]). Size (Tiny to Colossal) can roll on top for extra variety. If luck boosts are sold for Robux, publish exact odds ([[Monetization Patterns]]).
 
 ## Weapons ladder
 
-Aim is the skill. A hit starts a 1–2 s **reel tug**: hold to pull, release when the fish thrashes (one input, like [[Fisch]]'s reel bar but shorter). Missing the tug lets the fish escape back to its hole.
+Aim is the skill. A hit tags the fish; higher tiers reach further, reload faster and track dodgers. The weapon models are being remade in Studio (the first versions looked wrong); Sachin is gathering references.
 
-| # | Weapon | Range (studs) | Reload | Damage | Notes |
-|---|---|---|---|---|---|
-| 1 | Wooden Spear | 6 (melee jab) | 0.8 s | 1 | Starter. Must get close. |
-| 2 | Bone Spear | 8 | 0.7 s | 2 | First shop buy |
-| 3 | Throwing Spear | 25 (thrown, retrieve) | 2.0 s | 3 | Teaches aiming at range |
-| 4 | Speargun | 35 | 1.5 s | 4 | First "gun"; bolt on a line |
-| 5 | Harpoon Gun | 50 | 1.2 s | 7 | Faster reel tug |
-| 6 | Twin Harpoon | 50 | 1.2 s | 2 × 6 | Two bolts, hits dodgers |
-| 7 | Shock Harpoon | 60 | 1.0 s | 10 + stun | Stuns for 1 s, no dodge |
-| 8 | Sonar Harpoon | 70 | 1.0 s | 14 | Auto-locks the nearest fish within 10° |
-| 9 | Abyss Lance | 90 | 0.8 s | 25 | Endgame; glowing beam trail |
+| # | Weapon | Range (studs) | Reload | Notes |
+|---|---|---|---|---|
+| 1 | Wooden Spear | 6 (jab) | 0.8 s | Starter |
+| 2 | Bone Spear | 8 | 0.7 s | First upgrade |
+| 3 | Throwing Spear | 25 | 2.0 s | Thrown, then retrieved |
+| 4 | Speargun | 35 | 1.5 s | First gun |
+| 5 | Harpoon Gun | 50 | 1.2 s | |
+| 6 | Twin Harpoon | 50 | 1.2 s | Two bolts, hits dodgers |
+| 7 | Shock Harpoon | 60 | 1.0 s | Stuns, no dodge |
+| 8 | Sonar Harpoon | 70 | 1.0 s | Soft lock within 10° |
+| 9 | Abyss Lance | 90 | 0.8 s | Endgame |
 
-Weapon skins are cosmetic only, so a paid skin never changes stats.
+## Home plot and pool
 
-## Gear ladders
+- Every player gets a plot with a **personal pool**. Walk up with an egg and press Hatch: the egg cracks at the pool edge and the fish dives in. The pool shows off your best fish to everyone walking past.
+- Pool upgrades add slots and size (start ~6 fish). When full, you choose which fish to release or sell.
+- **Undecided:** whether pool fish earn cash over time (Steal a Brainrot style income) or the money comes from selling fish and eggs. The rest of the design works either way.
+- Fishdex board by the pool: each species × tier you have hatched lights up.
 
-| Gear | Tiers | What it does |
-|---|---|---|
-| Oxygen tank | 30 s → 60 → 90 → 150 → 240 → 400 | Dive time |
-| Pressure suit | Tier 0 → 6 | Stage you can stay in without fast drain |
-| Light | None → Glowstick (8-stud glow) → Flashlight (cone 40) → Headlamp (hands free, 50) → Floodlight (wide, 70) → Sonar Pulse (pings fish holes through darkness every 10 s) | Visibility |
-| Fins | 1.0× → 1.3× → 1.6× → 2.0× | Swim speed, mostly for surfacing fast |
-| Carry capacity | 1 → 2 → 3 → 5 → 8 → 12 fish | Fish you can hold per dive. Starts at one. Carried fish show on your back, so others see what you caught |
+## Carrying and upgrades
 
-## Surface dock
-
-- **Sell dock:** step on the dock pad to sell everything you carry; price = base × rarity × mutation × size. Legendary+ sales play a dock-wide fanfare (social proof).
-- **Fishdex wall:** the first catch of each species is recorded and its silhouette lights up.
-- **Shops** on the dock: Weapons, Gear, Pets/Eggs, Sell Fish.
-- **Rebirth:** reset cash and gear tiers, keep pets and Fishdex, gain permanent ×1.5 cash. Requires having sold one Legendary.
-
-## Eggs and pets
-
-- Each stage's nest egg hatches into one of 3–4 pets for that stage (for example a Lantern Jelly that widens light radius, a Puffer that adds oxygen, a Crab that adds luck).
-- The Abyss Egg is the hardest item in the game: one per server hour, the first player to touch it wins it, and it hatches a Mythic+ pet. That moment is the server's shared event.
-- Pets follow the diver and are cheap to render: one mesh, idle bob in code.
+| Upgrade | Tiers |
+|---|---|
+| Carry slots (eggs held) | 1 → 2 → 3 → 5 → 8 |
+| Oxygen | See the oxygen table |
+| Fins | 1.0× → 1.3× → 1.6× → 2.0× |
+| Light | Glowstick → Flashlight → Headlamp → Floodlight → Sonar Pulse |
+| Pool size | 6 → 10 → 16 → 24 → 40 fish |
 
 ## Multiplayer and social
 
-- 12–16 players per server share one chute, so you see other divers' lights below you and hear their Legendary announcements.
-- Friends who dive together get +10% luck (party bonus) ([[Social Features and Multiplayer Hooks]]).
-- Leaderboards: deepest dive, rarest fish, total caught.
+- 12–16 players share one chute, so you see other divers' lights below you and hear their Divine rolls.
+- Pools sit side by side around the dock, so a Universal fish is public bragging.
+- Friends diving together get +10% luck ([[Social Features and Multiplayer Hooks]]). Leaderboards: deepest dive, rarest roll, Fishdex completion.
 
 ## Monetization (first pass)
 
-Passes: 2× cash, +50% oxygen, auto-sell commons, VIP dock, +1 carry capacity. Products: instant oxygen refill (only on the surface, so it never saves a dive mid-water), luck potions, egg hatch speed. Keep the deepest stages reachable for free players; see [[Monetization Patterns]].
+Passes: +1 carry slot, +50% oxygen, 2× luck, bigger pool, instant hatch. Products: luck potions, oxygen refill bought on the surface only (never mid-dive), egg skip-animation. Keep every stage reachable for free players ([[Monetization Patterns]]).
 
 ## Art, audio and effects direction
 
-- **Models:** low-poly flat-shaded meshes, one palette texture per model, 8–16 colours each and about 32 game-wide. Fish 2–6 studs, wall holes as reusable mesh pieces. Mutations are colour swaps plus particles. Pipeline: [[Dive for an Egg Asset Pipeline]].
-- **Lighting:** bright saturated shallows that fade to blue, then black. Bioluminescent emissive spots on deep walls double as navigation.
-- **Audio:** muffled underwater bed that gets lower and quieter with depth, bubble breaths that speed up below 25% oxygen, rarity chimes from holes. Plan the hole-reveal cue as one shared VFX and audio timeline with [[VFX and Audio Brief]].
-- **Reference for dark-water tone:** [[Pressure]] (official page only; no playthrough recorded).
+- **Models:** low-poly flat-shaded meshes, one palette texture per model. Fish 2–6 studs, wall holes as reusable pieces. Pipeline: [[Dive for an Egg Asset Pipeline]].
+- **Egg roll** is the signature cue: plan its growth, colour steps, sound rises and banner as one timeline with [[VFX and Audio Brief]] and [[Reward and Rarity VFX]].
+- **Audio:** muffled underwater bed that gets lower with depth, breathing that speeds up as air runs out, a rising tone during the roll.
+- **Dark-water tone reference:** [[Pressure]] (official page only).
 
 ## Technical notes
 
-- Server owns spawns, fish HP, hit checks (raycast validated against weapon range and reload) and catch results. Client sends "fire at direction", never "I caught X" ([[Networking and Remotes]]).
-- Fish are server models with network ownership kept on the server; the swim wiggle is animated on each client so it costs no replication ([[Dive for an Egg Asset Pipeline]]).
-- `StreamingEnabled` with the chute split by stage so deep geometry is not streamed to surface players ([[Performance Budgets and Optimization]]).
-- Save cash, gear tiers, carry capacity, pets, Fishdex and rebirths with session locking ([[Data Saving and Player Profiles]]).
+- Server owns spawns, tag hits (raycast checked against range and reload), egg tier rolls, oxygen and blackouts. Client sends "fire at direction", never "I caught X".
+- Fish swim wiggle is animated on each client by bones ([[Dive for an Egg Asset Pipeline]]).
+- `StreamingEnabled`, with the chute split by stage ([[Performance Budgets and Optimization]]).
+- Save cash, upgrades, pool contents and Fishdex with session locking ([[Data Saving and Player Profiles]]).
 
 ## MVP build order
 
-1. Chute stages 1–3, swimming, oxygen and surfacing.
-2. Fish holes, 3 rarities, Wooden Spear and Speargun with reel tug.
-3. Carry limit (start at 1), sell dock, gear shop, data saving.
-4. Stages 4–5, flashlight, Legendary + Mythic, server announcements.
-5. Eggs and pets, rebirth, passes.
-6. Stages 6–7, Abyss Egg event, Secret fish, mutations.
+1. Chute stages 1–3, swimming, breath meter, blackout and surfacing.
+2. Fish holes, Wooden Spear and Speargun, tag → egg roll with all 8 tiers.
+3. Carry slot (1 egg), home plot and pool, hatching, data saving.
+4. Oxygen and gear shop, stages 4–5, flashlight, server announcements.
+5. Remaining stages (from Sachin's level list), pool upgrades, passes.
 
 ## Open decisions
 
-- Snatching carried fish from other divers (phase 2 hook) or keep it peaceful?
-- Can players hurt each other's catches underwater (steal a speared fish mid-reel) or not?
-- R15 avatars swimming in Terrain water, or custom swim in a part volume ([[Swim and Other Movement]])?
+- Does the pool earn cash, or do you sell fish?
+- Hatch at the home pool (current plan) or on the spot when tagged?
+- Can other players steal eggs you are carrying, or fish from your pool?
+- Depth levels: waiting on Sachin's list.
 
 ## References
 
 - [General specifications](https://create.roblox.com/docs/en-us/art/modeling/specifications) — official doc · 20,000-triangle per-mesh limit for imported fish and props
 - [Atmosphere class](https://create.roblox.com/docs/reference/engine/classes/Atmosphere) — official doc · properties swapped per depth stage
-- [Paid random items](https://create.roblox.com/docs/production/monetization/paid-random-items) — official doc · odds disclosure if luck or eggs are sold
-- Vault notes: [[Fisch]] · [[Fish It]] · [[Steal a Brainrot]] · [[Steal An Egg]] · [[Steal and Collect Tycoon Formula]] · [[Pet Egg and Gacha Systems]] · [[Fishing Systems]] · [[Characters Pets and Creatures]]
+- [Paid random items](https://create.roblox.com/docs/production/monetization/paid-random-items) — official doc · odds disclosure if luck is sold
+- Vault notes: [[Fisch]] · [[Sols RNG]] · [[Steal a Brainrot]] · [[Steal An Egg]] · [[Steal and Collect Tycoon Formula]] · [[Pet Egg and Gacha Systems]] · [[Swim and Other Movement]]
 
 Links: [[Dive for an Egg MOC]] · [[00 Home]]
