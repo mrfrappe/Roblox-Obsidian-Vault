@@ -23,6 +23,7 @@ A reference library for making Roblox games with AI. The initial selection cover
 | 🔊 SFX & audio | [[Audio MOC]] | Top games' sounds, what makes sound satisfying, tools, libraries, audio code |
 | ✨ VFX | [[VFX MOC]] | Top games' effects, particles/beams/trails, VFX packs, textures, VFX code |
 | 💻 Coding | [[Coding MOC]] | Architecture, data, networking, security, genre systems (combat, eggs, stealing, fishing, TD, horror, trading) |
+| 🐟 Dive for an Egg | [[Dive for an Egg MOC]] | Sachin's game: oxygen, egg rolls, Common-to-Universal rarities, home pools, Blender fish mesh pipeline |
 
 ## Visual reference library
 
